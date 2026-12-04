@@ -6,7 +6,7 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
 
-        // 1) POLIMORFISMO: una lista de Material guarda Libros y Revistas.
+   
         System.out.println("=== 1. CATALOGO (clase abstracta + polimorfismo) ===");
         List<Material> catalogo = new ArrayList<>();
         catalogo.add(new Libro("LIB-001", "Cien años de soledad", "Gabriel García Márquez"));
@@ -17,14 +17,14 @@ public class Main {
             System.out.println(m);
         }
 
-        // 2) INTERFAZ: todos se pueden prestar y devolver.
+ 
         System.out.println("\n=== 2. PRESTAMOS (interfaz Prestable) ===");
         Material primero = catalogo.get(0);
         primero.prestar();
         System.out.println("Después de prestar: " + primero);
 
         try {
-            primero.prestar(); // ya está prestado
+            primero.prestar(); 
         } catch (IllegalStateException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -32,14 +32,13 @@ public class Main {
         primero.devolver();
         System.out.println("Después de devolver: " + primero);
 
-        // 3) Cada hija calcula la multa a su manera (método abstracto).
+        
         System.out.println("\n=== 3. MULTA POR 4 DIAS DE RETRASO ===");
         for (Material m : catalogo) {
             System.out.printf("%-8s %-24s $%.2f%n",
                     m.tipo(), m.getTitulo(), m.calcularMulta(4));
         }
 
-        // 4) REGEX: validar formatos.
         System.out.println("\n=== 4. REGEX: CODIGOS ===");
         String[] codigos = {"LIB-001", "lib-001", "LIB001", "LIBR-001", "REV-10"};
         for (String c : codigos) {
@@ -58,7 +57,7 @@ public class Main {
             System.out.printf("%-13s -> %s%n", t, Validador.telefonoValido(t) ? "VALIDO" : "INVALIDO");
         }
 
-        // 7) Los constructores usan el regex y lanzan error si el dato es inválido.
+   
         System.out.println("\n=== 7. CREAR OBJETOS CON DATOS INVALIDOS ===");
         try {
             new Libro("ABC123", "Libro con código malo", "Autor");
