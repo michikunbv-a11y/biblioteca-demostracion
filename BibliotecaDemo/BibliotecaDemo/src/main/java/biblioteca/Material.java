@@ -1,7 +1,6 @@
 package biblioteca;
 
-// CLASE ABSTRACTA: tiene datos y métodos comunes, pero no se puede instanciar.
-// Obliga a las hijas a implementar los métodos abstractos.
+
 public abstract class Material implements Prestable {
     private final String codigo;
     private final String titulo;
@@ -24,7 +23,7 @@ public abstract class Material implements Prestable {
         return titulo;
     }
 
-    // Métodos de la interfaz, ya implementados una sola vez para todas las hijas.
+
     @Override
     public void prestar() {
         if (!disponible) {
@@ -43,7 +42,7 @@ public abstract class Material implements Prestable {
         return disponible;
     }
 
-    // Métodos abstractos: cada hija define su propia versión.
+
     public abstract String tipo();
 
     public abstract double calcularMulta(int diasRetraso);
